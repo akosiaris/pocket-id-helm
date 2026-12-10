@@ -10,4 +10,4 @@ sources:
   - https://github.com/akosiaris/pocket-id-helm
 # renovate: image=ghcr.io/pocket-id/pocket-id
 appVersion: "v2.19.0"
-version: "v1.0.0"
+version: "v1.0.1"

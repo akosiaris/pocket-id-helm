@@ -4,7 +4,7 @@ kind: ConfigMap
 metadata:
   name: {{ include "pocket-id.fullname" . }}-config
 data:
-  {{- if .Values.ingress.enabled -}}
+  {{- if or .Values.ingress.enabled .Values.gateway.enabled -}}
   {{- if not .Values.config.appUrl  }}
   {{- required "appUrl needs to be set if using an ingress" .Values.config.appUrl }}
   {{- else if and .Values.ingress.tls (not (hasPrefix "https" .Values.config.appUrl)) }}
