@@ -99,6 +99,25 @@ resources: {}
   #   cpu: 100m
   #   memory: 128Mi
 
+gateway:
+  # This is a big flag to either emit gateway API resources at all or not.
+  # Compared to ingress, gateway API is far more nuanced and possibly emits more resources than ingress API
+  enabled: false
+  # NOTE: We DO NOT on purpose emit Gateway resources. We believe that this is
+  # the job of the Cluster Operator to do so and we restrict ourselves here to
+  # either ListenerSets and HTTPRoutes, or HTTPRoutes alone
+  # The values below are for having either listenerset or httproute referencing the gateway
+  # name: ""
+  # namespace: ""
+  listenerset: {}
+  # annotations: {}
+  # listeners: []
+  httproute: {}
+  # NOTE: Should you define a ListenerSet, the httproute will bind to
+  # it.  Otherwise, it will reference the gateway provided above
+  # annotations: {}
+  # hostnames: []
+
 livenessProbe:
   tcpSocket:
     port: http
